@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
-<title id="title">OfficePilot · Commerce intelligence and workflows. Simulated orders for June, August and November 2026.</title>
+<title id="title">EumPilot · Commerce intelligence and workflows. Simulated orders for June, August and November 2026.</title>
 <defs>
 <linearGradient id="bg"><stop stop-color="#092922"/><stop offset="1" stop-color="#125448"/></linearGradient>
 <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c4ffe5" opacity=".16"/></pattern>
@@ -9,7 +9,7 @@
 <g font-family="Segoe UI,Arial,sans-serif" fill="#f5fff9">
 <path fill="#d4ff99" d="M62 54l48-10-12 44-12-15 14-19-20 15z"/>
 <text x="127" y="73" font-size="17" letter-spacing="4" fill="#cbefdd">COMMERCE WORKSPACE</text>
-<text x="57" y="171" font-weight="700" font-size="89" letter-spacing="-4">OfficePilot</text>
+<text x="57" y="171" font-weight="700" font-size="89" letter-spacing="-4">EumPilot</text>
 <text x="64" y="230" font-size="23" fill="#b2dccc">ChatBI　 /　 Agent workflows　 /　 Creative studio</text>
 <rect x="727" y="36" width="418" height="228" rx="16" fill="#082f29" stroke="#498072"/>
 <text x="756" y="77" font-size="16" letter-spacing="2">ORDERS</text>

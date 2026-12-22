@@ -1,4 +1,4 @@
-"""OfficePilot local ChatBI service."""
+"""EumPilot local ChatBI service."""
 import os,json,re,sqlite3,uuid
 from datetime import date,timedelta
 from fastapi import HTTPException

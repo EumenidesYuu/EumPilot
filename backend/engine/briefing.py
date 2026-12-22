@@ -66,7 +66,7 @@ def build(db,rule,clock):
             if first>str(day-timedelta(days=27)):alerts.append('订单覆盖不足 28 天，可能低估销量和缺货风险。')
     stamp=clock.isoformat(timespec='seconds',sep=' ')
     note='模拟数据' if src=='demo' else '导入数据'
-    summary=f'OfficePilot 经营日报 · {last}（{note}）\n生成于 {stamp} 北京时间\n{count} 行订单，净销售额 ¥{net/100:,.2f}，退款 ¥{refund/100:,.2f}，贡献利润 ¥{profit/100:,.2f}。'
+    summary=f'EumPilot 经营日报 · {last}（{note}）\n生成于 {stamp} 北京时间\n{count} 行订单，净销售额 ¥{net/100:,.2f}，退款 ¥{refund/100:,.2f}，贡献利润 ¥{profit/100:,.2f}。'
     if diff is not None:summary+=f'\n净销售额相对前七天均值 {diff:+.2f}%。'
     summary+='\n'+('\n'.join(alerts) or '未触发已设置的预警。')
     if risk is None:summary+='\n订单单表未核查库存。'
@@ -188,7 +188,7 @@ def install(a):
     @api.get('/brief/{i}.xlsx')
     def export(i:str):
         r=load(i)
-        return Response(workbook(r),media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',headers={'Content-Disposition':f'attachment; filename=OfficePilot-{r["day"]}-{i[:6]}.xlsx'})
+        return Response(workbook(r),media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',headers={'Content-Disposition':f'attachment; filename=EumPilot-{r["day"]}-{i[:6]}.xlsx'})
     @api.post('/api/brief/{i}/seen')
     def seen(i:str):
         with dbopen() as db:db.execute('update briefs set seen=1 where id=?',(i,))

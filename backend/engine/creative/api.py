@@ -103,7 +103,7 @@ def install(api, data: Path, base: Path):
         path = jobs.root / key / FILES[kind]
         if not path.is_file():
             raise HTTPException(404, "素材文件已移除")
-        return FileResponse(path, filename=f"OfficePilot-{key[:8]}-{path.name}",
+        return FileResponse(path, filename=f"EumPilot-{key[:8]}-{path.name}",
                             content_disposition_type="attachment" if download else "inline",
                             headers={"X-Content-Type-Options": "nosniff"})
 

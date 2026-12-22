@@ -1,6 +1,6 @@
 function studioHome20(){
  return `<div id="studio20">
- <div class="row wrap s20title"><div><h1>经营工作台</h1><small>OfficePilot 36.0</small></div><div class="flex wrap">
+ <div class="row wrap s20title"><div><h1>经营工作台</h1><small>EumPilot 36.0</small></div><div class="flex wrap">
  <button class="link" onclick="show('pending')">待审批 ${waiting()}</button><button class="link" onclick="show('follow')">待跟进 ${pendingLines()}</button>
  <button id="catalog20">MySQL 数据字典</button><button onclick="show('creative')">营销创意中心</button></div></div>
  <form id="command"><div class="flex">${icon('spark',22)}<input id="prompt" maxlength="160" aria-label="描述任务" placeholder="试试「全面检查最近 14 天的经营情况」或输入其他任务"><button class="primary">开始分析 ${icon('go')}</button></div>

@@ -1,5 +1,5 @@
 {
-  "name": "officepilot-console",
+  "name": "eumpilot-console",
   "version": "36.0.0",
   "scripts": {
     "test": "tsc",

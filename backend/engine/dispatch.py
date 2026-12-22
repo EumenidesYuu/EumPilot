@@ -1,4 +1,4 @@
-"""Planning and tool adapters for the single OfficePilot assistant."""
+"""Planning and tool adapters for the single EumPilot assistant."""
 import re,os,json,uuid
 from datetime import date,timedelta
 from planning import parse_limits,FIELDS

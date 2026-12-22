@@ -179,7 +179,7 @@ def install(a):
         else:
             rows=[["审批","基期","本期","平台","实付贡献","退款贡献","成本贡献","平台费贡献","履约费贡献","贡献利润变化（元）"]]
             for x in r["rows"]:rows.append([j["status"],j["req"]["prior"],j["req"]["month"],x["name"],*map(money,x["impact"]),money(x["total"])])
-        return output("OfficePilot-"+i[:8],rows)
+        return output("EumPilot-"+i[:8],rows)
     @api.get("/api/v4/usage")
     def usage():
         name=os.getenv("MODEL_NAME","")

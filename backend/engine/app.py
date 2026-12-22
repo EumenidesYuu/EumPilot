@@ -138,7 +138,7 @@ def run(i,value):
             db.execute("update catalog set alerts=?, reviewed=? where id=?",(alerts,datetime.now().strftime("%Y-%m-%d %H:%M:%S") if not state.next else None,i))
     return result
 
-app=FastAPI(title="OfficePilot",docs_url=None,redoc_url=None)
+app=FastAPI(title="EumPilot",docs_url=None,redoc_url=None)
 app.add_middleware(TrustedHostMiddleware,allowed_hosts=["localhost","127.0.0.1","testserver"]+([os.environ["OP22_LAN_IP"]] if os.getenv("OP22_LAN_IP") else []))
 @app.middleware("http")
 async def check(request:Request,call_next):

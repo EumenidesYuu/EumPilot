@@ -1,10 +1,10 @@
-![OfficePilot · 模拟店群订单数据](docs/cover.svg)
+![EumPilot · 模拟店群订单数据](docs/cover.svg)
 
-# OfficePilot · 从经营数据到营销创意
+# EumPilot · 从经营数据到营销创意
 
 [English](README_EN.md) · [评测与 Agent 回放](docs/evaluation.md) · [架构与设计取舍](docs/architecture.md) · [查看实际界面](docs/creative.png) · [示例海报](docs/poster.png)
 
-一家店的退款占比偏高，商品文案能做什么？OfficePilot 先核对订单和贡献利润，再把「提醒顾客核对尺寸」写进纸袋文案。你可以沿着执行记录查看每一步用了什么数据、做了什么检查。安装依赖后，模拟店群可以离线运行。
+一家店的退款占比偏高，商品文案能做什么？EumPilot 先核对订单和贡献利润，再把「提醒顾客核对尺寸」写进纸袋文案。你可以沿着执行记录查看每一步用了什么数据、做了什么检查。安装依赖后，模拟店群可以离线运行。
 
 | 本地验收 | 实测结果 |
 |---|---|

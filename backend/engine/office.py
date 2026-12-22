@@ -1,4 +1,4 @@
-"""OfficePilot business tools. Amounts use integer fen throughout."""
+"""EumPilot business tools. Amounts use integer fen throughout."""
 import csv, io, zipfile, re, json, hashlib
 from datetime import date,datetime,timedelta
 from collections import Counter,defaultdict

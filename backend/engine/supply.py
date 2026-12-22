@@ -216,7 +216,7 @@ def install(api,path,ensure):
         with conn(path) as db:return bool(db.execute('select 1 from s5_prefs where id=1 and enabled=1').fetchone())
     @api.get('/v5/template')
     def template(sample:bool=False):
-        return Response(workbook(sample),media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',headers={'Content-Disposition':'attachment; filename=OfficePilot-'+('sample' if sample else 'template')+'.xlsx'})
+        return Response(workbook(sample),media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',headers={'Content-Disposition':'attachment; filename=EumPilot-'+('sample' if sample else 'template')+'.xlsx'})
     @api.get('/api/v5/status')
     def status():
         with conn(path) as db:
@@ -259,7 +259,7 @@ def install(api,path,ensure):
             try:scan()
             except Exception:
                 import logging
-                logging.exception('OfficePilot inbox scan failed')
+                logging.exception('EumPilot inbox scan failed')
     api.state.scan5=scan
     threading.Thread(target=loop,daemon=True,name='OfficeInbox').start()
 

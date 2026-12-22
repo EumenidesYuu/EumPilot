@@ -1,4 +1,4 @@
-"""OfficePilot coordinator. Whitelisted planning, persisted steps, local inbox."""
+"""EumPilot coordinator. Whitelisted planning, persisted steps, local inbox."""
 from pathlib import Path
 from datetime import datetime
 import io,json,os,time,uuid,re,threading,hashlib,sqlite3
@@ -199,7 +199,7 @@ def install(a):
         return dict(id=i)
     @app.get("/pilot.xlsx")
     def template():
-        return Response(workbook(),media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",headers={"Content-Disposition":"attachment; filename=OfficePilot.xlsx"})
+        return Response(workbook(),media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",headers={"Content-Disposition":"attachment; filename=EumPilot.xlsx"})
     @app.post("/api/pilot/compose")
     def compose(b:dict):
         try:return dispatch.compose(a,office.clean(b.get("text")),b.get("smart") is True,PAT)

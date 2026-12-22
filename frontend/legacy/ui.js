@@ -110,7 +110,7 @@ function sidebar(){
    <div class="navFly" role="group" aria-label="${title}" id="${id}" hidden>${items.join('')}</div></div>`
  }
  const totals=pending+' 份待审批，'+follow+' 条待跟进'
- $('side').innerHTML=`<div class="brand"><svg width="29" height="29" viewBox="0 0 36 36"><path fill="#f5fff9" d="M1 10 35 2 23 34 15 21 29 7 11 18Z"/><path fill="#83d9ae" d="M11 18 29 7 15 21 10 30Z"/></svg><span>OfficePilot</span>
+ $('side').innerHTML=`<div class="brand"><svg width="29" height="29" viewBox="0 0 36 36"><path fill="#f5fff9" d="M1 10 35 2 23 34 15 21 29 7 11 18Z"/><path fill="#83d9ae" d="M11 18 29 7 15 21 10 30Z"/></svg><span>EumPilot</span>
  <button class="sidebtn" id="navSize" onclick="toggleNav()">${icon('panel',17)}</button></div>
  <nav aria-label="主导航">${group('createNav','plus','新建任务',Object.keys(names))}
  ${['home','creative','pilot','brief'].map(nav).join('')}

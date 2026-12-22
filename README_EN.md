@@ -1,6 +1,6 @@
-![OfficePilot](docs/cover.svg)
+![EumPilot](docs/cover.svg)
 
-# OfficePilot
+# EumPilot
 
 [中文](README.md) · [Architecture](docs/architecture.md) · [Screenshot](docs/creative.png)
 

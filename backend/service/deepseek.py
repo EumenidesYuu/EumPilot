@@ -13,7 +13,7 @@ def load():
 def save(key,model):
     import win32crypt
     PROFILE.parent.mkdir(exist_ok=True)
-    buf=win32crypt.CryptProtectData(json.dumps([key,model]).encode(),'OfficePilot DeepSeek',None,None,None,1)
+    buf=win32crypt.CryptProtectData(json.dumps([key,model]).encode(),'EumPilot DeepSeek',None,None,None,1)
     tmp=PROFILE.with_suffix('.new')
     tmp.write_bytes(buf)
     tmp.replace(PROFILE)

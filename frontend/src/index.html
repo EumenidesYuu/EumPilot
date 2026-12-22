@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OfficePilot Public · 经营驾驶舱</title><link href="/console.css" rel="stylesheet"></head>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EumPilot Public · 经营驾驶舱</title><link href="/console.css" rel="stylesheet"></head>
 <body><div id="app" v-cloak>
-<header><strong><svg width="30" height="28" viewBox="0 0 36 36"><path fill="#e5fff3" d="M1 10 35 2 23 34 15 21 29 7 11 18Z"/><path fill="#6bd5ae" d="M11 18 29 7 15 21 10 30Z"/></svg>OfficePilot <small>Public</small></strong>
+<header><strong><svg width="30" height="28" viewBox="0 0 36 36"><path fill="#e5fff3" d="M1 10 35 2 23 34 15 21 29 7 11 18Z"/><path fill="#6bd5ae" d="M11 18 29 7 15 21 10 30Z"/></svg>EumPilot <small>Public</small></strong>
 <div class="switch26" v-if="user?.role==='管理员'"><button :class="{on:dash.visible}" :disabled="busy||dash.visible" @click="go(()=>switchView())">经营驾驶舱</button><button :class="{on:!dash.visible}" :disabled="busy||!dash.visible" @click="go(()=>switchView())">联合决策</button></div>
 <nav v-if="user?.name"><a v-if="user.role==='管理员'" href="/workbench?view=creative">营销创意中心</a><a v-if="user.role==='管理员'" href="/workbench">{{user.role==='管理员'?'经营工作台':'岗位工作台'}}</a><span>{{user.name}} · {{user.role}}</span><button @click="go(logout)">退出</button></nav></header>
 <main><div class="error" role="alert" v-if="error">{{error}}</div>

@@ -85,7 +85,7 @@ async function boot15(){
  $('side').style.display='none'
  document.body.style.display='block'
  root.closest('main').style.cssText='margin:0 auto;width:100%;max-width:980px'
- $('bar').innerHTML='<b>OfficePilot · 本机协作</b>'
+ $('bar').innerHTML='<b>EumPilot · 本机协作</b>'
  if(!s.name){
    root.innerHTML=`<form class="box stack" id="login15" style="max-width:420px;margin:10vh auto"><h1>登录工作区</h1>${fields15()}<button class="primary">登录</button></form>`
    bind15($('login15'),'login')
