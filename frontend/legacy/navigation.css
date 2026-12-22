@@ -1,0 +1,74 @@
+/* Desktop navigation */
+body{--rail:196px;--navInk:#c4d8d0;--navHigh:#214c40;--navAccent:#a6e5c4}
+body.compactNav{--rail:64px}
+main{margin-left:var(--rail)}
+#side{
+ position:fixed;inset:0 auto 0 0;width:var(--rail);padding:14px 12px;
+ display:flex;flex-flow:column nowrap;align-items:stretch;gap:0;z-index:15;
+ background:#102f29;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#49675f transparent
+}
+#side>*{flex:none}
+#side .brand{font:650 19px "Segoe UI",sans-serif;letter-spacing:-.6px;color:white;padding:0 0 0 9px;height:36px;gap:7px;transform:none}
+#side .brand>svg{display:block;width:24px;height:24px}
+#side .brand span{margin-right:auto}
+#side .sidebtn{
+ display:flex;width:100%;justify-content:flex-start;position:relative;color:var(--navInk);
+ font:400 14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;
+ border:0;border-radius:8px;padding:0 12px;height:40px;gap:12px;clip-path:none;
+ background:none;box-shadow:none
+}
+#side .sidebtn svg{display:block;flex:none;color:inherit}
+#side .sidebtn:hover,#side button[aria-controls][aria-expanded=true]{background:#ffffff10;color:white}
+#side .sidebtn.active{background:var(--navHigh);color:white;font-weight:600}
+#side .sidebtn.active svg{color:var(--navAccent)}
+#side .sidebtn:focus-visible{outline:2px solid var(--navAccent);outline-offset:-2px}
+#side .brand .sidebtn,#side .navFoot .sidebtn{width:32px;height:32px;padding:0;justify-content:center;color:#afc6bf}
+#side nav{margin:21px 0 16px;display:grid;gap:4px}
+#side .sidebtn[aria-controls=createNav]{background:#ffffff0a;border:1px solid #ffffff30;color:#f0faf5;margin-bottom:12px}
+#side .sidebtn[aria-controls=createNav]:hover{background:#ffffff1a}
+#side .sidebtn i{margin-left:auto;color:#99b5aa}
+#side .sidebtn em{display:block;margin-left:auto;font:600 12px "Segoe UI";color:var(--navAccent)}
+#side .sidebtn em+i{margin-left:0}
+#side .sidebtn em[hidden]{display:none}
+.navLine{height:1px;margin:12px 10px;background:#ffffff1a}
+.navFly{position:fixed;z-index:1;width:min(184px,calc(100vw - var(--rail) - 14px));padding:7px;
+ max-height:calc(100vh - 16px);overflow:auto;background:white;border-radius:12px;
+ border:1px solid var(--line);box-shadow:0 8px 28px #102f2924,0 2px 5px #102f290b}
+#side .navFly .sidebtn{color:var(--ink);font-weight:400;height:39px}
+#side .navFly .sidebtn:is(.active,:hover,:focus-visible){background:var(--soft);color:var(--green)}
+#side .navFly .sidebtn :is(em,svg){color:var(--green)}
+#side .navFly .sidebtn:focus-visible{outline-color:var(--green)}
+.navFoot{display:flex;align-items:center;margin-top:auto;padding:12px 0 0;gap:2px;border-top:1px solid #ffffff18}
+.navFoot span{font-size:12px;color:#b4cbc1;margin:0 auto 0 8px}
+
+#side .lamp{display:inline-block;width:6px;height:6px;border-radius:50%;background:#76d6aa;margin-right:8px}
+[data-skin=pop] #side{background:#100f11}
+[data-skin=pop] #side .brand path:last-child{fill:#ff1940}
+[data-skin=pop] #side .lamp{background:#ff617c}
+.compactNav #side{padding-inline:10px}
+.compactNav #side .brand,.compactNav #side nav>button,.compactNav #side .navCluster>button{justify-content:center;padding-inline:0}
+.compactNav #side .brand>svg,.compactNav #side .brand span,.compactNav #side .navFoot span,
+.compactNav #side nav>button span,.compactNav #side .navCluster>button :is(span,i){display:none}
+.compactNav #side :is(nav>button,.navCluster>button) em{position:absolute;right:0;top:0;background:var(--navHigh);padding:0 3px;border-radius:6px;font-size:10px}
+.compactNav .navFoot{flex-direction:column}
+[data-skin=pop] #side{--navHigh:#ba1032;--navAccent:#fff;--navInk:#e6e1e2;border-right:2px solid #ee1239}
+[data-skin=pop] #side :is(.sidebtn,.navFly){border-radius:0}
+@media(max-height:680px){
+ #side{padding-block:9px}
+ #side nav{gap:2px;margin-block:10px}
+ #side .sidebtn{height:36px}
+ #side .navLine{margin-block:6px}
+ #side .sidebtn[aria-controls=createNav]{margin-bottom:6px}
+ .navFoot{padding-top:6px}
+}
+@media(max-width:850px){
+ #bar{display:flex;height:50px}
+ #bar .muted,#bar .muted+svg{display:none}
+}
+@media(max-width:620px){
+ body:not(.compactNav) main{margin-left:64px}
+ body:not(.compactNav) #side{box-shadow:0 0 0 100vw #0a251f50}
+ #bar button{font-size:12px}
+ .launch4{padding:12px;gap:6px}
+ .launch4>div{min-width:100%}
+}

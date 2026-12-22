@@ -1,0 +1,24 @@
+name: Public build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r backend/requirements.txt pytest
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix frontend
+      - run: python scripts/check.py
+      - run: python scripts/smoke.py
+      - run: python scripts/evaluate.py

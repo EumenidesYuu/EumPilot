@@ -1,0 +1,43 @@
+#probe9{gap:14px;min-width:0}
+.probeHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#history9{max-width:min(100%,265px)}
+#run9{display:grid;grid-template-columns:minmax(0,2fr) minmax(158px,1fr) minmax(110px,1fr) auto;gap:12px;align-items:end}
+#run9 label,#report9,#run9 select,#run9 input,#follow9 input{min-width:0;width:100%}
+#run9 :is(input,select,button){height:40px;margin-bottom:0}
+#hint9:empty,#report9:empty{display:none}
+#hint9,.probeKpi .drop9{color:#af392f}
+#report9{gap:12px;overflow-wrap:anywhere}
+#report9 .notice{line-height:1.75;margin:0}
+.probeKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0;gap:12px;border-block:1px solid var(--line)}
+.probeKpi b{font-size:clamp(16px,2vw,21px);font-weight:600}
+#answers9 section{display:grid;min-width:0;gap:5px}
+#answers9 section+section{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+#report9 .opTable{margin:4px 0;max-height:245px}
+#report9 :is(th,td){padding:8px 11px}
+#report9 :is(th,td):not(:first-child){text-align:right}
+#feedback9:empty{display:none}
+#report9,#choices9{scroll-margin-top:10px}
+#report9{padding-top:6px}
+#follow9{margin:0}
+#report9 .notice{margin:0;line-height:1.8}
+#report9 details{margin:0}
+#report9 summary{cursor:pointer;color:var(--green)}
+@media(max-width:760px){#run9,.probeKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#probe9 .probeHeader{align-items:start}#history9{width:100%}}
+
+#review10{border:1px solid var(--line);border-radius:10px;padding:12px;scroll-margin-top:12px}
+#review10 summary{font-weight:600}
+#review10 form:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) 150px 150px auto;align-items:end;gap:10px;margin:12px 0}
+#review10 :is(label,select,input){width:100%;min-width:0;margin:0}
+#review10 :is(button,input,select){height:40px}
+#review10 article:not(:empty){display:grid;gap:10px}
+#review10>small{display:block;margin-top:8px}
+@media(max-width:800px){#review10 form:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#case13{border:1px solid var(--line);border-radius:10px;padding:12px;scroll-margin-top:12px}
+#case13 summary{font-weight:600}
+#case13 .stack,#case13 form{display:grid;gap:10px;margin-top:10px}
+#case13 .flex{align-items:end}
+#case13 :is(p,label,input,select){margin:0;min-width:0}
+#case13 p{padding:3px 0}
+#case13 input[name=limit]{width:120px}
+#case13 :is(button,select,input){height:38px}
+#case13 span:empty{display:none}

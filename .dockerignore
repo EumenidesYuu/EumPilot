@@ -1,0 +1,11 @@
+**
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+**/__pycache__/
+**/node_modules/
+**/dist/
+**/test-db-*/
+**/*.db*
+**/.env*

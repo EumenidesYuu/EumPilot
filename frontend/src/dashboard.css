@@ -1,0 +1,48 @@
+.switch26,.top26,.tools26,.effect26{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.switch26 button{background:none;border:0;color:#b5cdc7;padding:7px 12px}
+.switch26 .on{background:#28564e;color:white;cursor:default}
+.top26{justify-content:space-between;margin-bottom:16px}
+.tools26 select{width:auto;margin:0;max-width:100%}
+.tools26 label{cursor:pointer;white-space:nowrap}
+.period26{font-size:13px;color:#49645e;margin-bottom:12px}
+.period26 b{color:#14342f;font-size:15px}
+.ledger26,.rank26,.effects26,.empty26{background:white;border:1px solid #d5e3df;border-radius:12px;overflow:hidden;margin-bottom:18px}
+.headline26{background:#103e37;color:#fff;display:grid;grid-template-columns:1.25fr 1.15fr 1fr .7fr;padding:22px 0}
+.headline26>div{padding:0 24px;overflow-wrap:anywhere}
+.headline26>div+div{border-left:1px solid #356158}
+.headline26 span,.headline26 small{color:#b5dcd1}
+.headline26 b{font:600 clamp(20px,2vw,30px)/1.5 'Segoe UI',sans-serif;display:block}
+.headline26>div:first-child b{color:#92ebc8}
+.chart26,.rank26,.effects26{padding:18px 24px}
+.chart26 .heading{flex-wrap:wrap;gap:4px}
+.chart26 .heading span{font-size:13px;color:#49645e}
+.plot26{display:flex;height:138px;position:relative;margin:6px 0 20px;background:linear-gradient(transparent 49.5%,#b5c9c1 49.5% 50.5%,transparent 50.5%)}
+.plot26 button{flex:1;padding:0;border:0;background:transparent;position:relative}
+.plot26 .lit{background:#40796d0d}
+.plot26 i{display:block;width:56%;max-width:52px;position:absolute;bottom:50%;left:50%;transform:translateX(-50%);background:#158369;border-radius:3px 3px 0 0}
+.plot26 .down{background:#c34c30;top:50%;bottom:auto;border-radius:0 0 3px 3px}
+.plot26 small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:12px}
+.key26{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.pos26{background:#107c65}.neg26{background:#be4123}
+.scroll26{overflow:auto;max-height:480px}
+.rank26 table{min-width:845px;width:100%;border-spacing:0;text-align:right;white-space:nowrap}
+.rank26 th,.rank26 td{padding:10px 9px;border-bottom:1px solid #e3ebe7}
+.rank26 th{background:#eef4f2;color:#506a62;position:sticky;top:0;font-size:13px}
+.rank26 :is(th,td):first-child{text-align:left;white-space:normal;max-width:18em;overflow-wrap:anywhere}
+.rank26 td small{display:inline-block;min-width:22px}
+.rank26 tbody tr:hover{background:#f7faf9}
+.rank26 :is(th,td):nth-child(5){text-align:center;width:22%}
+.heat26{display:flex;gap:2px;min-width:146px}
+.heat26 button{padding:0;border:0;height:23px;flex:1;border-radius:2px}
+.heat26 button:hover{outline:2px solid #163934}
+.loss26,.flag26{color:#aa3921}.flag26{background:#ffebe4}
+.link26{color:#076c55;background:transparent;border:0;padding:4px;font-weight:600}
+.link26:hover{text-decoration:underline}
+.effects26{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.effect26{border-top:1px solid #deebe6;width:100%;padding-top:10px;overflow-wrap:anywhere}
+.effect26 span:first-of-type{flex:1}
+.empty26{padding:70px 7%;text-align:center;border-top:4px solid #107c65}
+.empty26 button{display:block;margin:22px auto 0}
+.dash26 :focus-visible,.switch26 :focus-visible{outline:3px solid #c58220;outline-offset:1px}
+@media(max-width:960px){.headline26{grid-template-columns:1fr 1fr;row-gap:16px}.headline26>div:nth-child(3){border-left:0}header{flex-wrap:wrap;gap:10px}.switch26{order:3;width:100%}}
+@media(max-width:620px){.chart26,.rank26,.effects26,.headline26>div{padding:12px}.headline26 b{font-size:17px}.headline26{padding:0;row-gap:0}.plot26 small{font-size:10px}.plot26 button:nth-child(even) small{visibility:hidden}.tools26{max-width:100%}.effect26{display:grid}.top26 select{font-size:13px}header nav{font-size:13px;gap:6px}.switch26{gap:4px}}

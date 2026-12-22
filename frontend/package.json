@@ -1,0 +1,15 @@
+{
+  "name": "officepilot-console",
+  "version": "36.0.0",
+  "scripts": {
+    "test": "tsc",
+    "build": "tsc && node build.mjs"
+  },
+  "keywords": [],
+  "description": "",
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.48"
+  }
+}

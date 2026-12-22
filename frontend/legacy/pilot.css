@@ -1,0 +1,32 @@
+.sku{--accent:#63489a;--tint:#eee5ff}
+@media(min-width:621px){.templates .template{grid-column:span 2}.templates .template .art{width:29%}.template small{max-width:67%}}
+.planrow,.runrow{padding:15px 0;border-top:1px solid var(--line)}.runrow{display:flex;align-items:flex-start;gap:15px}.runrow p{margin:10px 0}.planrow .threshold{width:80px}.meter{height:7px;background:var(--line)}.meter i{display:block;height:100%;background:var(--green);transition:width .3s}.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(405px,100%),1fr));gap:17px;align-items:start}.totals{display:flex;gap:14px;justify-content:space-between;background:var(--soft);padding:12px;margin:18px 0;flex-wrap:wrap}.totals b{font-size:17px}.barA{background:var(--green)}.barB{background:var(--ink)}.boards .barA:has(+i){opacity:.4}.boards .chartrow{grid-template-columns:108px 1fr 72px}.boards .chartrow b{text-align:right}.boards .chartrow i{display:block;min-height:9px}
+body[data-skin=pop]{--ink:#121113;--paper:#f7f4ec;--green:#c00827;--soft:#ffe0db;--muted:#544d50;--line:#bbb6ae;background-image:radial-gradient(#28212218 1px,transparent 1.3px);background-size:6px 6px}
+[data-skin=pop] header{background:#fff;border-bottom:2px solid black}
+[data-skin=pop] :is(.box,.template,.compose,dialog){border:2px solid #100e10;border-radius:0;box-shadow:5px 5px #100e10}
+[data-skin=pop] :is(button,a,input,select,textarea,.notice,.pill,.ic){border-radius:0}
+[data-skin=pop] :is(button,a):not(.plain,.link,.sidebtn,.template){border:1.5px solid #111}
+[data-skin=pop] :is(button,a):hover:not(.sidebtn,.template,.primary){background:#ffe4df;color:#120f12}
+[data-skin=pop] .primary,[data-skin=pop] .chosen{background:#da002d;color:white;box-shadow:3px 3px black}
+[data-skin=pop] .primary:hover{background:#141215;box-shadow:3px 3px #ef1031}
+[data-skin=pop] h1,[data-skin=pop] h2{font-weight:950;letter-spacing:-.7px}
+[data-skin=pop] .homehead{isolation:isolate;position:relative;overflow:hidden;background:#e9002b;padding:23px;color:white;border:3px solid #111;box-shadow:5px 5px #111;margin-bottom:19px}
+[data-skin=pop] .homehead:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#131013 1.4px,transparent 1.6px) 0 0/6px 6px;clip-path:polygon(25% 0,79% 0,72% 100%,32% 100%)}
+[data-skin=pop] .homehead:after{content:"";position:absolute;inset:0;z-index:-1;background:#100e11;clip-path:polygon(0 0,43% 0,31% 35%,53% 5%,37% 69%,61% 40%,49% 100%,0 100%)}
+[data-skin=pop] .homehead h1{font-size:32px;font-style:italic;transform:rotate(-2deg);text-shadow:3px 3px #e80032}
+[data-skin=pop] .homehead small{color:white;margin-top:9px}
+[data-skin=pop] .statsline{background:white;transform:rotate(-2deg);padding:3px 12px;border:2px solid black;box-shadow:4px 4px black}
+[data-skin=pop] .statsline button{color:black;font-weight:800}
+[data-skin=pop] .template{--accent:#151216;--tint:#ffd6d9;background:#fff;isolation:isolate}
+[data-skin=pop] .template:before{content:"";position:absolute;inset:0;background:radial-gradient(#1f10157a 1px,transparent 1.5px) 0 0/5px 5px,#f10f36;clip-path:polygon(81% 0,100% 0,100% 100%,55% 100%,76% 72%,68% 74%);z-index:-1}
+[data-skin=pop] .template:nth-child(even):before{background-color:#19171b}
+[data-skin=pop] .template .art{filter:grayscale(1) drop-shadow(3px 3px 0 #161116) drop-shadow(-2px -2px 0 #fff);transform:rotate(-10deg);top:20%;right:2%}
+[data-skin=pop] .template:hover{box-shadow:6px 6px #e1002d;transform:translateY(-3px)}
+[data-skin=pop] .template .flex{color:var(--green);font-weight:900}
+[data-skin=pop] .template small{color:#383438;max-width:64%}
+[data-skin=pop] .notice,[data-skin=pop] th{background:#eeeae5;color:black}
+[data-skin=pop] .rule{border-color:#e40032}
+[data-skin=pop] .wait,[data-skin=pop] .warn{background:#ffe0dd;color:#9d0821}
+[data-skin=pop] tr.click:hover td{background:#ffebe7}
+@media(max-width:850px){.homehead{flex-wrap:wrap}.homehead .statsline{margin:6px 0}[data-skin=pop] .homehead:after{background:#121013;clip-path:polygon(0 0,90% 0,61% 100%,0 100%)}.planrow{flex-wrap:wrap}.template small{max-width:100%}}
+

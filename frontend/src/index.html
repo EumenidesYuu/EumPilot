@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OfficePilot Public · 经营驾驶舱</title><link href="/console.css" rel="stylesheet"></head>
+<body><div id="app" v-cloak>
+<header><strong><svg width="30" height="28" viewBox="0 0 36 36"><path fill="#e5fff3" d="M1 10 35 2 23 34 15 21 29 7 11 18Z"/><path fill="#6bd5ae" d="M11 18 29 7 15 21 10 30Z"/></svg>OfficePilot <small>Public</small></strong>
+<div class="switch26" v-if="user?.role==='管理员'"><button :class="{on:dash.visible}" :disabled="busy||dash.visible" @click="go(()=>switchView())">经营驾驶舱</button><button :class="{on:!dash.visible}" :disabled="busy||!dash.visible" @click="go(()=>switchView())">联合决策</button></div>
+<nav v-if="user?.name"><a v-if="user.role==='管理员'" href="/workbench?view=creative">营销创意中心</a><a v-if="user.role==='管理员'" href="/workbench">{{user.role==='管理员'?'经营工作台':'岗位工作台'}}</a><span>{{user.name}} · {{user.role}}</span><button @click="go(logout)">退出</button></nav></header>
+<main><div class="error" role="alert" v-if="error">{{error}}</div>
+<form class="login" v-if="user&&!user.name" @submit.prevent="go(login)">
+<small>经营协作中心</small><h1>{{user.active?'登录工作区':'创建首位管理员'}}</h1>
+<p v-if="!user.active">公开演示版 · 请使用独立的演示账号和密码。</p>
+<label>账号<input required v-model="name" minlength="2" maxlength="32" placeholder="中文、字母、数字、下划线或短横线" autocomplete="username"></label>
+<label>密码<input type="password" v-model="pwd" minlength="10" maxlength="128" required placeholder="至少 10 个字符" :autocomplete="user.active?'current-password':'new-password'"></label>
+<label v-if="!user.active">确认密码<input type="password" v-model="again" autocomplete="new-password" required></label>
+<button class="primary" :disabled="busy">{{user.active?'登录':'创建并进入'}}</button></form>
+<div class="dash26" v-if="user?.role==='管理员' && dash.visible">
+<div class="top26">
+<div><h1>经营驾驶舱</h1><small v-if="dash.snapshot">北京时间 {{dash.snapshot.updated}} 更新　全工作区待复核 {{dash.snapshot.pending}} 份，逾期任务 {{dash.snapshot.overdue}} 项</small></div>
+<div class="tools26">
+<select aria-label="选择账期" v-if="dash.snapshot?.period" v-model="dash.period" @change="dash.load()" :disabled="dash.loading">
+<option value="">最新账期</option><option v-for="p in dash.snapshot.periods" :value="p">{{p.replace('/',' 至 ')}}</option>
+</select>
+<label><input type="checkbox" v-model="dash.live"> 30 秒刷新</label>
+<button :disabled="dash.loading" @click="dash.load()">{{dash.loading?'更新中…':'刷新'}}</button>
+</div></div>
+<p class="warning" v-if="dash.warning">{{dash.warning}}</p>
+<template v-if="dash.snapshot?.period">
+<div class="period26"><b>{{dash.snapshot.period.replace('/',' 至 ')}}</b>　{{dash.stores.length}} 家店纳入　<span v-if="dash.snapshot.age>1">期末距今 {{dash.snapshot.age}} 天　</span>同店保留最后通过的报告，已去重 {{dash.snapshot.duplicates}} 份</div>
+<details v-if="dash.snapshot.omitted.length" class="warning">
+<summary>{{dash.snapshot.omitted.length}} 家店未纳入汇总，查看原因</summary>
+<button v-for="o in dash.snapshot.omitted" @click="go(()=>switchView(o.id))">{{o.shop}} · {{o.reason}}</button>
+</details>
+<template v-if="dash.stores.length">
+<div class="ledger26">
+<div class="headline26">
+<div><span>贡献利润</span><b>{{money(dash.snapshot.totals.margin)}}</b>
+<small>{{dash.snapshot.totals.delta===null?'缺少完整对照期，暂停环比':'较上期 '+(dash.snapshot.totals.delta>0?'+':'')+money(dash.snapshot.totals.delta)}}</small></div>
+<div><span>净销售额</span><b>{{money(dash.snapshot.totals.net)}}</b></div>
+<div><span>退款金额</span><b>{{money(dash.snapshot.totals.refund)}}</b></div>
+<div><span>订单行数</span><b>{{dash.snapshot.totals.n.toLocaleString('zh-CN')}}</b></div>
+</div>
+<div class="chart26">
+<div class="heading"><b>每日贡献利润</b><span>{{dash.day?dash.day.day+'　'+(dash.active?.shop||'各店合计')+'　'+money(dash.active?dash.active.daily[dash.focus]:dash.day.margin):'悬停或点选日期查看金额'}}</span></div>
+<div class="plot26" @mouseleave="dash.inspect(-1)">
+<button v-for="(x,i) in dash.trend" :key="x.day" :aria-label="x.day+' '+money(x.margin)" @focus="dash.inspect(i)" @mouseenter="dash.inspect(i)" @click="dash.inspect(i)" :class="{lit:dash.focus===i}">
+<i :style="{height:(Math.abs(x.margin)/dash.scale*48)+'%'}" :class="{down:x.margin<0}"></i><small>{{dash.trend.length<16||i%5===0?x.day.slice(5).replace('-','/'):''}}</small>
+</button></div></div>
+</div>
+<div class="rank26">
+<div class="top26"><div><h2>店铺排名与风险分布</h2><small>逐日贡献利润　<span class="key26 pos26"></span>盈利　<span class="key26 neg26"></span>亏损　颜色越深，金额越大</small></div>
+<div class="tools26"><button :class="{current:dash.riskOnly}" :aria-pressed="dash.riskOnly" @click="dash.riskOnly=!dash.riskOnly">只看风险与待核查 ({{dash.risks.length}})</button>
+<select aria-label="排名依据" v-model="dash.sort"><option value="margin">按贡献利润</option><option value="net">按净销售额</option><option value="refund">按退款金额</option></select></div>
+</div>
+<div class="scroll26"><table><thead><tr><th>店铺</th><th>净销售额</th><th>退款</th><th>贡献利润</th><th>每日盈亏</th><th>风险</th><th>来源</th></tr></thead>
+<tbody @mouseleave="dash.inspect(-1)"><tr v-for="(s,index) in dash.ranking" :key="s.id"><td><small>{{index+1}}</small> {{s.shop}}</td><td>{{money(s.net)}}</td><td>{{money(s.refund)}}</td><td :class="{loss26:s.margin<0}"><b>{{money(s.margin)}}</b></td>
+<td><div class="heat26"><button v-for="(v,i) in s.daily" :key="i" :style="{background:dash.color(v)}" :aria-label="s.shop+' '+dash.trend[i].day+' '+money(v)" :title="dash.trend[i].day+' '+money(v)" @focus="dash.inspect(i,s.id)" @mouseenter="dash.inspect(i,s.id)" @click="dash.inspect(i,s.id)"></button></div></td>
+<td><em :class="{flag26:s.risk!=='常规'}">{{s.risk}}</em></td><td><button class="link26" @click="go(()=>switchView(s.id))">查报告</button></td></tr></tbody></table></div>
+<p v-if="!dash.ranking.length">本期没有风险或待核查店铺。</p>
+</div>
+<div class="effects26">
+<div><h2>措施效果复查</h2><small>本期已匹配 {{dash.outcomes.length}} 家店，{{dash.achieved}} 家达标。按店铺分别与措施前等长周期比较，变化不能直接归因于措施。</small></div>
+<b v-if="dash.outcomes.length">贡献利润变化合计　{{money(dash.effect)}}</b>
+<div class="effect26" v-for="o of dash.outcomes"><b>{{o.shop}}</b><span>{{o.measure}}</span><span>目标 {{money(o.goal)}}　贡献利润变化 {{money(o.delta)}}　{{o.met?'达标':'未达标'}}</span>
+<button class="link26" @click="go(()=>switchView(o.baseline))">查基准报告</button>
+<button class="primary" :disabled="busy||dash.loading" @click="go(()=>verifyLedger(o.baseline,o.id))">财务对账</button>
+<label>上传两期结算 CSV<input type="file" accept=".csv" :disabled="busy" @change="$event.target.files.length && go(()=>verifyLedger(o.baseline,o.id,$event.target.files[0]))"></label>
+<div class="proof27" v-if="o.proof">
+<b>{{o.proof.ok?'两期账单逐日核对一致':'未通过财务对账'}}</b>　<small>{{o.proof.source}} {{o.proof.at}} · 凭据 {{o.proof.digest.slice(0,12)}}</small>
+<p v-if="o.proof.ok">额外费用变化 {{money(o.proof.extraChange)}}　扣除额外费用后的利润变化 {{money(o.proof.net)}}，{{o.proof.net>=o.goal?"扣费后达标":"扣费后未达标"}}。<span v-if="o.proof.unitChange!=null">每行利润变化 {{money(o.proof.unitChange)}}，按观察期行数折算 {{money(o.proof.normalized||0)}}。</span>季节和商品结构仍会影响结果。</p>
+<p v-else>共 {{o.proof.count}} 项差异，暂停确认收益。{{o.proof.issues.join('，')}}</p>
+</div><small v-else>尚未核对独立财务账单</small></div>
+<small v-if="!dash.outcomes.length">需有观察期与本账期一致的已登记措施，且两期数据完整。</small>
+</div></template>
+<div v-else class="empty">此账期暂时没有可汇总的店铺，请核对未纳入原因或切换账期。</div>
+</template>
+<div v-else-if="dash.snapshot" class="empty26"><h2>等待首份已复核的单店报告</h2>
+<p>在经营工作台导入订单，选择单店批次提交分析，再由另一名有权限的成员复核。</p>
+<small>模拟店群、跨店整批和待复核报告均不计入驾驶舱。</small>
+<button class="primary" @click="go(()=>switchView())">进入联合决策</button></div>
+</div>
+<template v-if="user?.name && !dash.visible">
+<div class="heading"><div><h1>经营联合决策</h1><small>提交分析，交由另一位财务或管理员复核。不会触发下单或外发。</small></div>
+<button :disabled="busy" @click="go(reloadAll)">刷新</button></div>
+<details v-if="user.role==='管理员'" class="source27" @toggle="$event.target.open && openPanel(discover)">
+<summary>平台订单接入与 MySQL 对账</summary>
+<p>淘宝、天猫、抖音小店、拼多多、京东 · 本机运行 China-32.cmd 核验订单。新手可先运行 Practice-32.cmd 练习五店经营。</p>
+<p>Shopify · 在本机打开 Shopify-31.cmd，按 Shopify-31.csv 补全成本。平台收退款核对通过并确认后进入自动巡检。</p>
+<p v-for="s in syncs">{{s.shop}} · {{s.enabled?'同步已开启':'已暂停'}}　{{s.receipt?.at}} {{s.receipt?.message}}
+<button v-if="s.enabled" :disabled="busy" @click="go(()=>schedule(s.shop,false))">暂停后续同步</button></p>
+<template v-if="connection">
+<p>{{connection.connected?'本机只读视图已配置':'未配置本机只读视图'}}　·　{{connection.model?'DeepSeek 已配置':'DeepSeek 未配置'}}</p>
+<template v-if="connection.connected">
+<small v-if="!connection.shops.length">正式订单视图 v_orders 暂无数据。财务视图 v_settlements 按店铺和付款日期核对。</small>
+<form v-else @submit.prevent="go(()=>fetchShop())">
+<label>店铺<select v-model="depot" :disabled="busy" @change="selectShop"><option v-for="s in connection.shops" :value="s.shop">{{s.shop}} · {{s.count}} 行</option></select></label>
+<label>截至付款日<input type="date" required :disabled="busy" v-model="cutoff" @input="preview=undefined"></label>
+<button :disabled="busy">预览近 28 天</button>
+<button type="button" :disabled="busy||syncs.some(s=>s.shop===depot&&s.enabled)" @click="go(()=>schedule(depot,true))">启用每 15 分钟同步</button>
+<small>同步按最新付款日回看 28 天，变更时自动导入并分析，可能调用 DeepSeek。重新展开查看进度。</small>
+</form>
+<p v-if="preview">{{preview.first}} 至 {{preview.last}} · {{preview.days}} 天有订单 · {{preview.lines}} 行 · 期间贡献利润 {{money(preview.margin)}}　<button :disabled="busy" class="primary" @click="go(()=>fetchShop(true))">确认导入并分析最近 7 天</button></p>
+<p><button :disabled="busy" @click="go(checkDemo)">核对演示库</button>　<small>仅查询演示明细和底表，不写入正式报告。</small></p>
+<p v-if="sample">{{sample.shops}} 家店 · {{sample.lines}} 行 · {{sample.groups}} 组 · {{sample.mismatch}} 组不一致</p>
+</template></template></details>
+<details v-if="user.role==='管理员'" class="server" @toggle="$event.target.open && openPanel(manage)">
+<summary>服务器状态与成员权限</summary>
+<div v-if="team">
+<p><b>{{team.online?'分析进程在线':'未收到近期心跳'}}</b>　排队 {{team.counts['排队中']||0}}　分析中 {{team.counts['分析中']||0}}　累计失败 {{team.counts['失败']||0}}　<button :disabled="busy" @click="go(manage)">更新状态</button></p>
+<form v-if="person" @submit.prevent="go(save)" @input="saved=false">
+<label>成员 <select v-model="person"><option v-for="p in team.people" :value="p">{{p.name}} · {{p.role}}</option></select></label>
+<label>部门 <input maxlength="60" v-model="person.department" placeholder="例如 华东运营部"></label>
+<div class="stores"><label v-for="[k,n] of team.stores"><input type="checkbox" v-model="person.stores" :value="k"> {{n}}</label></div>
+<small>只授权勾选的单店批次。新批次需重新授权，清空后保存即可撤权。</small>
+<p><button class="primary" :disabled="busy">保存权限</button> <span v-if="saved">已保存</span></p></form>
+<small v-else>请先在经营工作台的账号管理中添加运营或财务成员。</small>
+</div></details>
+<details class="server board" ref="panel" v-if="user.role==='管理员'" @toggle="$event.target.open && openPanel(reviewBoard)">
+<summary>自动巡检与效果复查</summary>
+<template v-if="board"><p>每 30 秒检查服务器目录 <code>data/feeds23/店铺名/</code> 下的 *.ready.csv，按最近 7 天生成报告。 <button @click="go(reviewBoard)">刷新记录</button></p>
+<h3>措施跟踪 · 最近 50 项</h3>
+<small v-if="!board.records.length">单店报告通过复核后，可在报告底部登记已执行的措施和目标。</small>
+<div class="entry" v-for="a in board.records"><b>{{a.shop}} · {{a.measure}}</b>
+<p>观察期 {{a.first}} 至 {{a.last}}　目标利润增量 {{money(a.goal)}}</p>
+<span v-if="a.result">{{a.result.met?'达到目标':'未达目标'}} · 贡献利润变化 {{money(a.result.delta)}} · 订单行数变化 {{a.result.orders}}</span>
+<small v-else>等待同店、覆盖上述日期且已通过复核的报告。</small></div>
+<h3>接收记录 · 最近 20 项</h3>
+<small v-if="!board.files.length">还没有接收记录。请将完整订单快照放入对应店铺目录。</small>
+<div class="entry" v-for="x in board.files"><b>{{x.shop}} · {{x.filename}}</b>　{{x.message}}　{{x.status}} <small>{{x.created}}</small>
+<button v-if="x.job" @click="go(()=>pick(x.job))">查看报告</button></div></template></details>
+<details class="server agent">
+<summary>经营任务 · {{openCases.length}} 项待办 <span v-if="late">{{late}} 项逾期</span></summary>
+<div class="actionbar"><small>单店风险报告通过后自动建任务，须管理员授权才生成 SKU 清单。</small><button @click="go(loadCases)">刷新任务</button></div>
+<div v-if="cases.length" class="casegrid">
+<div class="caselist">
+<button v-for="t in cases" :key="t.id" class="ticket" :class="{selected:t.id===current?.id}" @click="go(()=>choose(t))">
+<b>{{t.shop}} · {{t.risk}}</b><em>{{t.late?'已逾期':t.state}}</em><small>截至 {{t.details.end}} · {{t.owner||'未分配'}} · {{t.id.slice(-6)}}</small></button>
+</div>
+<div v-if="current" class="casebody">
+<b>{{current.shop}} · {{current.state}}</b>
+<p>{{current.details.check}}</p>
+<small>{{current.details.start}} 至 {{current.details.end}}　{{current.owner||''}} {{current.due?' · 截止 '+current.due:''}}</small>
+<div class="memory" v-if="user.role==='管理员'">
+<b>同店历史复查</b>
+<p v-for="m in memory" :key="m.id">{{m.measure}} · {{m.last}} · 贡献利润变化 {{money(m.result.delta)}} · {{m.result.met?'达标':'未达标'}}</p>
+<small v-if="!memory.length">暂无可比较的已复查措施。</small><small v-else>{{memory[0].result.met?'最近一次达到目标，请核对本次是否有类似条件。':'最近一次未达目标，建议先查销量与费用变化，再决定是否沿用。'}} 历史变化不代表因果关系。</small>
+</div>
+<template v-if="current.details.lines">
+<h3>商品核查清单 · 最多 10 项</h3>
+<table><thead><tr><th>SKU</th><th>行数</th><th>退款</th><th>贡献利润</th></tr></thead><tbody>
+<tr v-for="l in current.details.lines"><td>{{l.sku}}</td><td>{{l.n}}</td><td>{{money(l.refund)}}</td><td>{{money(l.margin)}}</td></tr>
+</tbody></table>
+<small>目标利润增量 {{money(current.details.goal)}}</small>
+</template>
+<p v-for="e of current.details.events"><small>{{e.at}}　{{e.actor}} · {{e.op}}</small><br>{{e.note}}</p>
+<div v-if="!['已取消','已跟踪'].includes(current.state)">
+<template v-if="user.role==='管理员' && current.state!=='待验收'">
+<form v-if="current.people?.length" class="dispatch" @submit.prevent="go(()=>act('授权'))">
+<label>运营负责人（按在办数排序）<select v-model="assignee" required :disabled="busy"><option v-for="p in current.people" :value="p">{{p}} · 在办 {{current.loads[p]}}</option></select></label>
+<label>目标增量（元）<input required type="number" min="0" max="10000000" step="0.01" v-model.number="goalYuan" :disabled="busy"></label>
+<button class="primary" :disabled="busy">{{current.owner?'重新授权':'授权并生成清单'}}</button></form>
+<p v-else class="warning">请在成员权限中给运营人员授权「{{current.shop}} · {{batchLabel}}」批次。</p>
+</template>
+<template v-if="user.role==='管理员'||(user.role==='财务'&&current.state==='待验收')||(user.role==='运营'&&current.state==='处理中')">
+<textarea v-model="comment" maxlength="300" placeholder="填写实际处理措施、验收意见或取消原因"></textarea>
+<button v-if="user.role==='运营'" class="primary" :disabled="busy" @click="go(()=>act('提交'))">提交处理记录</button>
+<template v-if="current.state==='待验收' && user.role!=='运营'">
+<button class="primary" :disabled="busy" @click="go(()=>act('验收'))">验收并跟踪</button>
+<button :disabled="busy" @click="go(()=>act('退回'))">退回重办</button></template>
+<button v-if="user.role==='管理员'" :disabled="busy" @click="go(()=>act('取消'))">取消任务</button>
+</template></div></div></div>
+<small v-else>当前没有可见任务。</small>
+</details>
+<form class="plan"    v-if="user.role!=='财务'" @submit.prevent="go(submit)">
+<label>订单来源<select v-model="source"><option v-for="[id,n] of sources" :value="id">{{n}}</option></select></label>
+<label>检查方向<select v-model="focus"><option value="auto">综合经营</option><option value="margin">利润核查</option><option value="refund">退款追踪</option><option value="stock">库存风险</option></select></label>
+<label>截至最新付款日<select v-model="days"><option v-for="n in [7,14,30]" :value="n">近 {{n}} 天</option></select></label>
+<button class="primary" :disabled="busy" id="submit21">{{busy?'处理中…':'分析并提交'}}</button>
+<small class="mission30" v-if="user.role==='管理员'&&ds">
+<label>协作调查目标（可选）<input maxlength="240" v-model="mission" placeholder="例如，查明利润下降是否主要由退款引起"></label>
+填写后提交即将目标原文及分类信号发送给 DeepSeek，最多六次调用。请勿填写敏感信息。</small>
+<small v-if="linked" class="budget25"><label>采购试算预算（元）<input type="number" min="0" max="10000000" step="0.01" placeholder="留空不设上限" v-model.number="budget"></label></small>
+<small v-if="user.role==='管理员'"><label><input type="checkbox" v-model="ds" :disabled="!dsReady"> DeepSeek 主推理</label>　{{dsReady?'普通分析最多四次调用，仅发送分类信号。取消勾选使用本地规则。':'尚未配置，请运行 Setup-DeepSeek.cmd。当前使用本地规则。'}}</small>
+</form>
+<div class="columns"><section><div class="filters"><button v-for="s in statuses" :disabled="busy" :class="{current:s===filter}" @click="change(s)">{{s}}</button></div>
+<small>最近 100 份中符合条件的 {{visible.length}} 份</small>
+<button class="ticket" v-for="x in visible" :key="x.id" :disabled="busy" :class="{selected:detail?.id===x.id}" @click="go(()=>pick(x.id))">
+<b>{{x.title}}</b><em>{{x.status}}</em><small><strong v-if="x.risk" :class="{risk:x.risk!=='常规'}">{{x.risk}} · </strong>{{x.owner}} · {{x.created}}</small></button>
+</section>
+<article v-if="detail&&report">
+<div class="heading"><h2>{{detail.title}}</h2><em>{{detail.status}}</em></div>
+<a v-if="user.role==='管理员' && report.source" :href="'/workbench?view=creative&amp;source='+encodeURIComponent(report.source)+'&amp;days='+report.days">为本批次制作营销素材 →</a>
+<small>{{report.first}} 至 {{report.last}}　由 {{detail.owner}} 提交 · 北京时间 {{detail.created}}</small>
+<div class="numbers"><div>贡献利润<b>{{money(report.total.margin)}}</b></div><div>净销售额<b>{{money(report.total.net)}}</b></div><div>退款金额<b>{{money(report.total.refund)}}</b></div></div>
+<div class="bars" aria-label="每日贡献利润，红色表示亏损"><span v-for="x in report.series" :title="x.day+' '+(x.values?money(x.values.margin):'无记录')" :class="{negative:(x.values?.margin||0)<0}" :style="{height:Math.abs(x.values?.margin||0)/max*100+'%'}"></span></div>
+<small>每日贡献利润绝对值 · 红色为亏损，悬停查看日期和金额</small>
+<p v-if="report.partial||report.missing.length" class="warning">当日未结束或对照区间缺少订单，暂停环比归因。</p>
+<div class="council" v-if="joint">
+<div class="heading"><h3>多智能体会审</h3><small>订单与金额复算通过</small></div>
+<div class="chair"><small>经营负责人 · {{joint.model?'模型排序':'规则排序'}}</small><b>{{joint.summary}}</b></div>
+<div class="roles">
+<div><b>运营</b><span>{{joint.operations.channels}} 个渠道</span>
+<p v-if="joint.operations.refund">{{joint.operations.platform}} 退款最高，合计 {{money(joint.operations.refund)}}。</p><p v-else>本期未发现退款。</p></div>
+<div><b>财务</b><span>{{joint.finance.skus}} 个商品</span>
+<p>至少 5 行订单且亏损的商品有 {{joint.finance.losses}} 个。</p>
+<p class="negative25" v-for="s in joint.finance.worst">{{s.sku}} · {{money(s.margin)}}</p></div>
+<div><b>库存</b><span>{{joint.inventory?'覆盖预警':'待补数据'}}</span>
+<p v-if="joint.inventory">{{joint.inventory.count}} 个商品可售不足 3 天，{{joint.inventory.unmatched}} 个未匹配库存。近 28 天有 {{joint.inventory.days}} 天订单。</p><p v-else>本批次没有关联库存，无法估算可售天数。</p></div>
+<div><b>采购</b><span>{{joint.purchase?'含运试算':'待补数据'}}</span>
+<p v-if="joint.purchase">{{joint.purchase.count-joint.purchase.held}} 项候选，{{joint.purchase.held}} 项暂缓。合计 {{money(joint.purchase.spent)}}。</p>
+<p v-else>请使用订单、库存与报价联动批次。</p></div>
+</div>
+<details v-if="joint.purchase?.count" class="quotes25">
+<summary>查看比价与暂缓原因 · {{joint.purchase.budget===null?'未设预算':'预算 '+money(joint.purchase.budget)}}</summary>
+<small>按库存覆盖天数优先，列出前 10 项。目标覆盖 7 天，交期上限 3 天。仅供复核，不会下单。</small>
+<div class="line25" v-for="l in joint.purchase.lines" :key="l.sku">
+<div class="heading"><b>{{l.sku}}</b><small>{{l.cover}} 天库存 · 缺口 {{l.gap}} 件</small></div>
+<p v-if="l.hold" class="negative25">暂缓 · {{l.hold}}</p>
+<p v-if="l.vendor">{{l.vendor}} · {{l.choices}} 份可用报价中含运最低 · {{l.qty}} 件 × {{money(l.price)}} + 运费 {{money(l.fee)}} = {{money(l.amount)}}，交期 {{l.lead}} 天。</p>
+<small v-if="l.late" class="negative25">交期超过现货覆盖时间，请核对在途货物或加急方案。</small>
+</div>
+</details></div>
+<div class="insight" v-if="report.decision">
+<b>{{report.decision.risk}}</b>　<span v-if="report.decision.delta!==null">贡献利润较上期变化 {{money(report.decision.delta)}}</span>
+<p v-if="report.decision.check!==joint?.summary">{{report.decision.check}}</p>
+<small>假设退款为零，其他项不变，贡献利润为 {{money(report.decision.withoutRefund)}}。{{report.decision.model?'模型选择了核查方向。':'本地规则选择了核查方向。'}}</small>
+<div v-for="d in report.decision.drivers.slice(0,3)" class="factor"><span>{{d.label}}变动对利润的影响</span><b>{{money(d.impact)}}</b></div>
+</div>
+<div v-if="report.deepseek" class="local27">
+<h3>DeepSeek 主推理 · {{report.deepseek.status}}</h3>
+<p v-if="report.deepseek.trace">{{report.deepseek.trace.join(" → ")}}</p>
+<small>{{report.deepseek.model}}　{{report.deepseek.calls}} 次成功调用 · {{report.deepseek.elapsed||0}} 秒</small>
+<p v-for="(s,i) of report.deepseek.steps">{{i+1}}. {{s.role}} {{s.label}}　{{s.description}} {{money(s.value)}}　<em>{{s.flag?'需核查':'未触发'}}</em></p>
+<b v-if="report.deepseek.priority">优先复查 · {{report.deepseek.priority}}</b>
+</div>
+<div v-if="report.localInvestigation" class="local27">
+<h3>本地模型调查 · {{report.localInvestigation.status}}</h3>
+<small>{{report.localInvestigation.model}}　{{report.localInvestigation.calls}} 次成功调用 · {{report.localInvestigation.elapsed||0}} 秒</small>
+<p v-for="(s,i) of report.localInvestigation.steps">{{i+1}}. {{s.role}} {{s.label}}　{{s.description}} {{money(s.value)}}　<em>{{s.flag?'需核查':'未触发'}}</em></p>
+<b v-if="report.localInvestigation.priority">优先复查 · {{report.localInvestigation.priority}}</b>
+</div>
+<h3>复核依据</h3>
+<p>{{report.platform}} · {{report.metric==='refund'?'退款金额最高':'贡献利润最低'}}，建议核查 {{report.day}} 的订单。</p>
+<p v-if="report.deep">{{report.deep.challenge.level}}范围复算 {{report.deep.challenge.n}} 行。{{report.deep.challenge.note}}</p>
+<p v-if="report.stock">预计现货不足 3 天的商品共 {{report.stock.count}} 个。</p>
+<small>按付款日汇总，贡献利润未扣固定开支。辅助研判调用 {{report.deep?.calls||0}} 次。{{report.deep?.fallback?'模型不可用，已用本地规则。':''}}</small>
+<div v-if="votes" class="decision"><textarea v-model="note" placeholder="复核意见（必填）" maxlength="300"></textarea><button :disabled="busy" @click="go(()=>decide('退回'))">退回</button> <button :disabled="busy" class="primary" @click="go(()=>decide('通过'))">通过复核</button></div>
+<p v-else-if="detail.note" class="decision">{{detail.reviewer}} · {{detail.changed}}　{{detail.note}}</p>
+<p v-else class="decision">等待另一位财务或管理员复核。</p>
+<form v-if="detail.trackable" class="follow" @submit.prevent="go(track)">
+<h3>登记已执行措施</h3><small>从明天起观察相同天数，与本期对比。变化不能单独证明措施有效。每份报告只登记一次。</small>
+<label>实际措施<input required minlength="2" maxlength="300" v-model="measure"></label>
+<label>目标贡献利润增量（元）<input required type="number" min="0" step="0.01" max="10000000" v-model.number="goal"></label>
+<button class="primary" :disabled="busy">开始跟踪</button></form></article>
+<article v-else-if="detail" class="empty"><h2>{{detail.status}}</h2><p>{{detail.note||'后台正在处理，完成后自动更新。'}}</p></article>
+<article v-else class="empty"><h2>暂无{{filter==='全部'?'':filter}}记录</h2><p>{{user.role==='财务'?'有新报告时，请刷新队列查看。':'选择订单来源和周期，提交第一份分析。'}}</p></article>
+</div></template></main></div><script src="/console.js"></script></body></html>

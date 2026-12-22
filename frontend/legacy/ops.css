@@ -1,0 +1,16 @@
+.launch4{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#123b34;color:#fff;padding:18px 22px;border-radius:14px;margin:0 0 16px}.launch4>div{flex:1;min-width:190px}.launch4 small{color:#c4ddd4}.launch4 button{color:#123b34;font-weight:bold}.launch4 .link{color:#fff}
+[data-skin=pop] .launch4{background:#171518;border-radius:0;box-shadow:5px 5px #e4002d}[data-skin=pop] .launch4 small{color:#fff}[data-skin=pop] .launch4 .link{color:#ff6c84}
+.opTable{border:1px solid var(--line);background:#fff;max-height:560px}.opTable td,.opTable th{white-space:nowrap}.opTable th{position:sticky;top:0;z-index:1}.opTable tr:hover{background:var(--soft)}
+.trace4{display:grid;grid-template-columns:70px 90px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.trace4 strong{color:var(--green)}
+.impact4{display:grid;grid-template-columns:85px 1fr 150px;align-items:center;margin:18px 0}.impact4>div{background:linear-gradient(90deg,transparent 49.8%,#a3a39f 50%,transparent 50.2%);height:20px;position:relative}.impact4 i{position:absolute;top:4px;height:12px;background:var(--green)}.impact4 b:last-child{text-align:right}
+.periods4{display:flex;justify-content:space-around;text-align:center;padding:20px 0 0;overflow:auto;gap:10px;font-size:12px}.periods4>div>div{display:flex;gap:3px;justify-content:center;align-items:flex-end;margin:8px 0}.periods4 i{background:var(--green);width:23px}.periods4 i:first-child{opacity:.32}.periods4 strong{font-weight:500}.periods4 b{color:var(--green)}
+
+@media(max-width:650px){.periods4{justify-content:flex-start}.impact4{grid-template-columns:70px 1fr 110px;font-size:12px}.launch4{padding:14px}.launch4 button{font-size:12px}.trace4{grid-template-columns:60px 75px 1fr;font-size:12px}}
+
+
+#report7 .metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+#report7 .metrics .num{font-size:clamp(16px,1.6vw,25px);overflow-wrap:anywhere}
+#report7 .metrics .box{padding:16px}
+#report7 .notice{line-height:1.6}
+#briefCount7[hidden]{display:none}
+@media(max-width:1120px){#report7 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
